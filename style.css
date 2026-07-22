@@ -1,0 +1,27 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; background: #000; font-family: 'Segoe UI', Arial, sans-serif; }
+canvas { display: block; }
+
+#loading-screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 1000; transition: opacity 0.8s ease;
+}
+#loading-screen.hidden { opacity: 0; pointer-events: none; }
+#loading-screen h1 {
+  color: #00d4ff; font-size: 2.5em; margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+.loader { width: 200px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.loader-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #00d4ff, #00ff88); transition: width 0.3s; }
+.loading-text { color: rgba(255,255,255,0.6); margin-top: 15px; font-size: 0.9em; letter-spacing: 2px; }
+
+#dashboard-toggle {
+  position: fixed; bottom: 20px; right: 20px; z-index: 100;
+  background: rgba(0,212,255,0.2); border: 1px solid rgba(0,212,255,0.4);
+  color: #00d4ff; padding: 10px 20px; border-radius: 8px; cursor: pointer;
+  font-size: 14px; backdrop-filter: blur(10px); transition: all 0.3s;
+}
+#dashboard-toggle:hover { background: rgba(0,212,255,0.4); }
+
